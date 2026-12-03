@@ -1,0 +1,11 @@
+# Build results
+bin/
+obj/
+
+# Assignment docs (not source)
+*.pdf
+
+# IDE
+.vs/
+.vscode/
+*.user
