@@ -21,6 +21,7 @@ public sealed class Lab5 : ILab
                 RemoveCountry,
                 RemoveClub,
                 RemoveAchievement,
+                EditAchievements,
                 Query1,
                 Query2,
                 Query3,
@@ -98,6 +99,126 @@ public sealed class Lab5 : ILab
         {
             _core.AddClub(name, countryId);
             Console.WriteLine($"Club '{name}' added!");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    [MenuTitle("Edit achievements (by club ID)")]
+    public void EditAchievements()
+    {
+        int id = ReadId("club");
+        var current = _core.Achievements.FirstOrDefault(a => a.ClubId == id);
+        if (current == null)
+        {
+            Console.WriteLine($"No club with ID {id}!");
+            return;
+        }
+
+        AchieveEntity achieve = new(id);
+
+        Console.WriteLine($"Club achievements by club ID: \n{current}");
+        Console.WriteLine("Enter new achievements:");
+
+        int result;
+
+        Console.Write("З: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.NationalGolds = result;
+
+        Console.Write("C: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.NationalSilvers = result;
+
+        Console.Write("Б: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.NationalBronze = result;
+
+        Console.Write("K: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.LeagueCupsWins = result;
+
+        Console.Write("ФK: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.LeagueCupsLoses = result;
+
+        Console.Write("ЛЧ: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.ChampLeagueWins = result;
+
+        Console.Write("ФЛЧ: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.ChampLeagueLoses = result;
+
+        Console.Write("ЛE: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.EuropeLeagueWins = result;
+
+        Console.Write("ФЛE: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.EuropeLeagueLoses = result;
+
+        Console.Write("КОК: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.CupHoldersWins = result;
+
+        Console.Write("ФКОК: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.CupHoldersLoses = result;
+
+        Console.Write("ЛК: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.ConferenceLeagueWins = result;
+
+        Console.Write("ФЛК: ");
+        while (!int.TryParse(Console.ReadLine(), out result) || result < 0)
+        {
+            Console.WriteLine("Incorrect input! Please try again!");
+        }
+        achieve.ConferenceLeagueLoses = result;
+
+        try
+        {
+            _core.EditAchievements(id, achieve);
+            Console.WriteLine($"Club Achievements with ID {id} Edited!");
         }
         catch (ArgumentException ex)
         {

@@ -62,6 +62,17 @@ public class CoreDB
         _dataBase.ClubAchievements.Add(new AchieveEntity(newId));
     }
 
+    public void EditAchievements(int clubId, AchieveEntity newAchievements)
+    {
+        int index = _dataBase.ClubAchievements.FindIndex(a => a.ClubId == clubId);
+        if (index < 0)
+        {
+            throw new ArgumentException($"No club with ID {clubId}!");
+        }
+
+        _dataBase.ClubAchievements[index] = newAchievements;
+    }
+
     // ================= Remove =================
 
     public void RemoveCountry(int id)
@@ -155,5 +166,8 @@ public class CoreDB
 
     // ================= Save =================
 
-    public void Save() => _dataBase.Save();
+    public void Save()
+    {
+        _dataBase.Save();
+    }
 }
